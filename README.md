@@ -157,16 +157,6 @@ The page loads jQuery and Bootstrap from CDNs, so it needs internet access. Sele
 
 Import `Software-Testing-Assi3-PostmanCollection` into Postman and send the requests to the running backend. Send **create** before **read**: the collection starts with `read?id=1`, which returns `400` on an empty server.
 
-## 🗺️ Roadmap
-
-- [ ] Generate ids with a counter (or UUID) instead of `size + 1`
-- [ ] Return 400 for a missing `title`/`description` (validate with `@NotBlank` + `@Valid`)
-- [ ] Make each UI scenario create its own data, and wait for the table to redraw
-- [ ] Use `Textfield Value Should Be` and assign the result of `Remove Duplicates`
-- [ ] Add Postman test scripts (status code and body checks) so the collection runs in Newman
-- [ ] Add the JaCoCo plugin to `pom.xml` and run the tests in GitHub Actions
-- [ ] Rename the `Reprots/` folder to `Reports/`
-
 ## 👥 Team
 
 | Name | GitHub |
