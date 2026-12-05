@@ -1,80 +1,193 @@
+<div align="center">
+
+<img src="assets/JRoboStack-cover-modified.png" alt="JRoboStack cover" width="100%" />
+
 # JRoboStack
 
-It's a comprehensive testing project aimed at thoroughly testing a Todo application. It includes testing for both the backend and frontend components. The project is built using a Spring Boot backend server and an HTML/JavaScript frontend.
+**A Spring Boot Todo app tested at three levels: JUnit 5 + Mockito unit tests, a Robot Framework + Selenium UI suite and a Postman request collection.**
 
-## Project Overview
+<p>
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white" alt="JUnit 5" />
+  <img src="https://img.shields.io/badge/Robot_Framework-000000?style=for-the-badge&logo=robotframework&logoColor=white" alt="Robot Framework" />
+  <img src="https://img.shields.io/badge/Selenium-43B02A?style=for-the-badge&logo=selenium&logoColor=white" alt="Selenium" />
+</p>
 
-The Todo application is designed to help users manage their tasks by providing a user-friendly interface to add, delete, and update tasks. The goal of this testing project is to ensure that the application functions correctly, handles user inputs accurately, and maintains data integrity.
+<a href="https://khaledashraf.vercel.app/en/projects/jrobostack"><b>Portfolio</b></a> &nbsp;•&nbsp; <a href="https://github.com/KhaledAshrafH/JRoboStack/issues"><b>Report an Issue</b></a>
 
-The testing project covers both the backend and frontend aspects to provide full coverage and ensure a robust and reliable application. The backend server is responsible for handling data storage, retrieval, and processing, while the frontend provides the user interface and interacts with the backend API.
+</div>
 
-## Project Structure
+---
 
-The project is organized into the following components:
+## 📖 About
 
-- **Software-Testing-Backend**: Contains the Spring Boot application that serves as the backend for the Todo application.
-- **Software-Testing-Frontend**: Contains the HTML and JavaScript files for the frontend of the Todo application.
-- **Software-Testing-PostmanCollection**: Contains a Postman collection with all the necessary requests for testing the backend API.
+**JRoboStack** is the test project for a small **Todo application**, built for the *Software Testing & Quality Assurance* course at FCAI, Cairo University. The app has a Spring Boot REST backend and an HTML/jQuery front end. It is tested at three levels:
 
-## Backend Testing
+- **Unit tests** for the backend service and controller (JUnit 5 + Mockito).
+- **Browser tests** for the UI (Robot Framework + SeleniumLibrary on Chrome).
+- **API requests** in a Postman collection.
 
-The backend testing focuses on verifying the correctness and stability of the Spring Boot application that powers the Todo application. It includes unit testing using JUnit that achieved a test coverage of **85%** for the codebase.
+## ✨ What's Tested
 
-### Coverage Techniques
+### 🧪 Backend: JUnit 5 + Mockito
 
-To ensure effective coverage, the following techniques will be employed:
+| Test class | Tests | What it covers |
+|---|:-:|---|
+| `TodoServiceImplTest` | 12 | Real service: create (valid, `null`, empty title, empty description), read (existing, unknown, `null`, empty id), update, delete, list, list completed |
+| `TodoControllerTest` | 10 | Controller with a `@Mock` service (`@InjectMocks`): `200 OK` on success and `400 Bad Request` when the service throws `IllegalArgumentException`, for all 6 endpoints |
+| `SoftwareTestingApplicationTests` | 1 | Spring context loads |
 
-- **Graph Coverage**: The test cases will cover all possible paths and states within the application, ensuring that no code paths are left untested.
-- **Data Flow Coverage**: Different data flow scenarios will be tested to ensure that the application processes and handles data correctly.
+- **Result:** 23 tests, 0 failures (run with `./mvnw test` on JDK 17).
+- **Coverage** measured with JaCoCo 0.8.12 over the same run: **86.3 % of instructions, 89.0 % of lines, 91.7 % of branches**. `TodoServiceImpl` alone: 95.2 % of lines.
+- The service test cases are labelled with the control-flow-graph paths they cover (for example `// 1 3 5 6`), from the course's **graph coverage** exercise.
+- The IntelliJ HTML reports of the original run are in [`Software-Testing-Backend/Reprots/`](Software-Testing-Backend/Reprots).
 
-### Running Backend Tests
+### 🤖 Front end: Robot Framework + Selenium
 
-To run the backend tests, follow these steps:
+`Software-Testing-Frontend/Todo.robot` opens Chrome on `http://127.0.0.1:5500/todo.html` for each scenario:
 
-1. Clone the repository: `git clone https://github.com/KhaledAshrafH/JRoboStack.git`
-2. Navigate to the `SoftwareTesting` directory: `cd Software-Testing-Backend\src\test\java\com\fcai\SoftwareTesting`
-3. Run the SoftwareTestingApplicationTests java file.
+| Scenario | Checks |
+|---|---|
+| 1. Add new TODO | Types `Task1` / `Description1`, submits, and looks for the row in the table |
+| 2. Delete | Deletes the first row and checks it is gone |
+| 3. Update completion | Ticks and unticks the first row's checkbox |
+| 4. Get all TODOs | Clicks **List All**; every row has an id, title and description, and ids are unique |
+| 5. Get completed TODOs | Clicks **List Completed**; every listed checkbox is ticked |
 
-## Frontend Testing
+**Result:** 5/5 passed against a fresh backend that already held two todos (headless Chrome 158, ChromeDriver 158, Robot Framework 7.5.1, SeleniumLibrary 6.9.0). For that run Chrome was started headless with `--no-sandbox`, and jQuery 3.6.0 / Bootstrap 4.1.3 were served locally because the test machine had no CDN access; the test steps were not changed.
 
-The frontend testing focuses on validating the user interface and functionality of the Todo application from the end-user perspective. Robot Framework, a powerful and extensible test automation framework, will be utilized for writing and executing the frontend test cases.
+### 📮 API: Postman
 
-### Functionality to be Tested
+[`Software-Testing-Assi3-PostmanCollection`](Software-Testing-Assi3-PostmanCollection) is a Postman v2.1 collection with **6 requests**, one per endpoint. The requests have no test scripts, so results are checked by reading the responses.
 
-The following functionality of the application will be tested:
+## 🔌 API Under Test
 
-- **Add new TODO**: Verifying that a user can add a new TODO and, after submission, it is added to the table, and all text inputs are cleared.
-- **Delete**: Verifying that a user can delete a TODO, and it is successfully removed from the table.
-- **Update completion**: Verifying that a user can update the completion status of a TODO by clicking the checkbox, and the table displays it correctly.
-- **Get all TODOs**: Verifying that all TODOs are displayed correctly in the table.
-- **Get completed TODOs**: Verifying that the table only displays completed TODOs.
+The backend keeps todos in an in-memory list, so data is lost on restart. Endpoints are at the root path (`@RestController("/todo")` sets the bean name, not a URL prefix) and CORS allows every origin.
 
-### Running Frontend Tests
+| Method | Endpoint | Success | Error |
+|---|---|---|---|
+| `POST` | `/create` (JSON `title`, `description`) | `200` + the new todo | `400` for an empty title or description |
+| `GET` | `/read?id=` | `200` + the todo | `400` for an unknown id |
+| `PUT` | `/update?id=&completed=` | `200` + the updated todo | `400` for an unknown id or a missing `completed` |
+| `DELETE` | `/delete?id=` | `200` | `400` for an unknown id |
+| `GET` | `/list` | `200` + all todos | |
+| `GET` | `/listCompleted` | `200` + completed todos | |
 
-To run the frontend tests, follow these steps:
+```text
+$ curl -X POST localhost:8080/create -H 'Content-Type: application/json' \
+       -d '{"title":"Hello","description":"Software testing"}'
+{"id":"1","title":"Hello","description":"Software testing","completed":false}
 
-1. Ensure you have the necessary dependencies installed (Python < 3.8, Robot Framework, SeleniumLibrary, etc.).
-2. Clone the repository: `git clone https://github.com/KhaledAshrafH/JRoboStack.git`
-3. Navigate to the `Software-Testing-Frontend` directory: `cd Software-Testing-Frontend`
-4. Run the tests: `robot Todo.robot`
+$ curl -X PUT 'localhost:8080/update?id=1&completed=true'
+{"id":"1","title":"Hello","description":"Software testing","completed":true}
+```
 
-## Contributing
+> [!WARNING]
+> **Bugs found by running the app and the suites:**
+> - **Duplicate ids.** A new id is `list size + 1`. Create todos 1 and 2, delete 1, create another: it also gets id `2`. `read`, `update` and `delete` then act on the *last* match.
+> - A `create` request without a `title` (or `description`) field returns **500**, not 400: `getTitle().isEmpty()` throws `NullPointerException`, which the controller does not catch.
+> - **The UI suite depends on existing data.** On an empty backend, scenario 2 deletes the only todo, so scenarios 3 and 4 fail and scenario 5 passes without checking anything.
+> - **Some UI checks cannot fail:**
+>   - Scenario 1 uses `Element Text Should Be` on the inputs. An input's *text* is always empty (its content is its *value*), so the check passes even when the fields are not cleared. `Textfield Value Should Be` is the right keyword.
+>   - Scenario 4's `Remove Duplicates` returns a new list and the result is not saved, so the unique-id check passed even while the table showed two todos with id `3`.
+> - Scenario 2 compares texts in `IF` without quotes. When another row has the same id (see the first bug), Robot evaluates `Task1 == Task1` as Python and fails with `NameError`.
+> - Scenario 4 reads the rows before the **List All** response redraws the table, so it can fail with `StaleElementReferenceException`.
 
-Contributions to this project are welcome. If you find any issues or have suggestions for improvements, please feel free to open an issue or submit a pull request.
+## 🛠️ Tech Stack
 
-## Team
+| Area | Technologies |
+|---|---|
+| **Application under test** | Spring Boot 3.0.6 REST API (Java 17, Lombok, in-memory list), HTML + jQuery 3.6 + Bootstrap 4.1 front end |
+| **Unit testing** | JUnit 5, Mockito (MockitoExtension), Spring Boot Test |
+| **UI automation** | Robot Framework, SeleniumLibrary, Chrome + ChromeDriver |
+| **API requests** | Postman collection (v2.1) |
+| **Build** | Maven (wrapper included) |
 
-This Project was created by a team of four computer science students at Faculty of Computers and Artificial Intelligence Cairo University. The team members are:
+## 📁 Project Structure
 
-- [Khaled Ashraf Hanafy Mahmoud - 20190186](https://github.com/KhaledAshrafH).
-- [Kareem Galal Zaki Sayed - 20190383](https://github.com/kareemgalall).
-- [Samah Moustafa Hussien Mahmoud - 20190248](https://github.com/Samah-20190248).
-- [Ayatullah Esam El-din Mohamed - 20190123](https://github.com/oshaesam1).
+```text
+JRoboStack
+├── Software-Testing-Backend/                 # Spring Boot app + JUnit tests (Maven)
+│   ├── src/main/java/com/fcai/SoftwareTesting/
+│   │   ├── SoftwareTestingApplication.java
+│   │   └── todo/                             # Todo, TodoCreateRequest, TodoController, TodoService, TodoServiceImpl
+│   ├── src/test/java/com/fcai/SoftwareTesting/
+│   │   ├── TodoServiceImplTest.java          # 12 tests
+│   │   ├── TodoControllerTest.java           # 10 tests (Mockito)
+│   │   └── SoftwareTestingApplicationTests.java
+│   └── Reprots/                              # IntelliJ HTML test reports
+├── Software-Testing-Frontend/
+│   ├── todo.html, js/todo.js                 # UI (jQuery + AJAX to localhost:8080)
+│   └── Todo.robot                            # Robot Framework suite (5 scenarios)
+├── Software-Testing-Assi3-PostmanCollection  # Postman v2.1 collection (JSON, 6 requests)
+└── Info.txt                                  # team names and IDs
+```
 
-## Acknowledgment
+## 🚀 Getting Started
 
-This Project is based on Software Testing and Quality Assurance Course at Faculty of Computers and Artificial Intelligence Cairo University. We would like to thank Dr. Desouky Abd ElQawy for his guidance and support throughout this course.
+**Prerequisites:** JDK 17, Python 3, Google Chrome. The pinned Lombok (1.18.26, from Spring Boot 3.0.6) does not compile on JDK 21.
 
-## License
+### 1. Backend and unit tests
 
-The Project is released under the [MIT License](LICENSE.md). You are free to use, modify, and distribute the toolbox in accordance with the terms of this license.
+```bash
+git clone https://github.com/KhaledAshrafH/JRoboStack.git
+cd JRoboStack/Software-Testing-Backend
+sh mvnw test             # 23 tests
+sh mvnw spring-boot:run  # API on http://localhost:8080
+```
+
+> [!NOTE]
+> `mvnw` is committed without the executable bit, so `./mvnw` gives "Permission denied". Use `sh mvnw` or run `chmod +x mvnw` once. On JDK 21, `mvn -Dlombok.version=1.18.30 test` also works.
+
+### 2. UI tests
+
+The suite expects the page on `http://127.0.0.1:5500` (the VS Code *Live Server* default) and the backend on port 8080 with **at least one todo** already added.
+
+```bash
+cd JRoboStack/Software-Testing-Frontend
+python3 -m http.server 5500 --bind 127.0.0.1   # in its own terminal
+pip install robotframework robotframework-seleniumlibrary
+robot Todo.robot
+```
+
+The page loads jQuery and Bootstrap from CDNs, so it needs internet access. Selenium 4 finds a matching ChromeDriver on its own.
+
+### 3. API requests
+
+Import `Software-Testing-Assi3-PostmanCollection` into Postman and send the requests to the running backend. Send **create** before **read**: the collection starts with `read?id=1`, which returns `400` on an empty server.
+
+## 🗺️ Roadmap
+
+- [ ] Generate ids with a counter (or UUID) instead of `size + 1`
+- [ ] Return 400 for a missing `title`/`description` (validate with `@NotBlank` + `@Valid`)
+- [ ] Make each UI scenario create its own data, and wait for the table to redraw
+- [ ] Use `Textfield Value Should Be` and assign the result of `Remove Duplicates`
+- [ ] Add Postman test scripts (status code and body checks) so the collection runs in Newman
+- [ ] Add the JaCoCo plugin to `pom.xml` and run the tests in GitHub Actions
+- [ ] Rename the `Reprots/` folder to `Reports/`
+
+## 👥 Team
+
+| Name | GitHub |
+|---|---|
+| Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
+| Kareem Galal Zaki | [@kareemgalall](https://github.com/kareemgalall) |
+| Samah Moustafa Hussien | [@Samah-20190248](https://github.com/Samah-20190248) |
+| Ayatullah Esam El-din | [@oshaesam1](https://github.com/oshaesam1) |
+
+## 🙏 Acknowledgments
+
+Built for the *Software Testing & Quality Assurance* course at the Faculty of Computers and Artificial Intelligence, Cairo University. Thanks to Dr. Desouky Abd ElQawy for the guidance throughout the course.
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE.md`](LICENSE.md) for details.
+
+---
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/KhaledAshrafH">Khaled Ashraf</a> &nbsp;·&nbsp; <a href="https://khaledashraf.vercel.app/en">Portfolio</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/5aleda4rf">LinkedIn</a></sub>
+  <br />
+  <sub>If you find this project useful, consider giving it a ⭐</sub>
+</div>
