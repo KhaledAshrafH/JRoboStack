@@ -163,7 +163,7 @@ Import `Software-Testing-Assi3-PostmanCollection` into Postman and send the requ
 |---|---|
 | Khaled Ashraf Hanafy | [@KhaledAshrafH](https://github.com/KhaledAshrafH) |
 | Kareem Galal Zaki | [@kareemgalall](https://github.com/kareemgalall) |
-| Samah Moustafa Hussien | [@Samah-20190248](https://github.com/Samah-20190248) |
+| Samah Moustafa Hussien | [@SamahMoustafa](https://github.com/SamahMoustafa) |
 | Ayatullah Esam El-din | [@oshaesam1](https://github.com/oshaesam1) |
 
 ## 🙏 Acknowledgments
